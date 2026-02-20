@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMA Developmental Trajectories — A Guide for Teachers of the Deaf</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --receptive: #2D6A8F;
+    --receptive-light: #D6EBF5;
+    --receptive-glow: #4A9BC7;
+    --expressive: #B85C38;
+    --expressive-light: #F5DDD2;
+    --expressive-glow: #D4845E;
+    --vocabulary: #5B7F3B;
+    --vocabulary-light: #DDE8D0;
+    --vocabulary-glow: #7DA858;
+    --literacy: #7B5EA7;
+    --literacy-light: #E3D8F0;
+    --literacy-glow: #9E82C4;
+    --fls: #7B5EA7;
+    --fls-light: #E3D8F0;
+    --fls-glow: #9E82C4;
+    --reading: #A85C7B;
+    --reading-light: #F0D6E3;
+    --reading-glow: #C47E9E;
+    --writing: #4E7B8F;
+    --writing-light: #D2E6F0;
+    --writing-glow: #6FA0B5;
+    --bg: #FDFAF5;
+    --text: #2C2622;
+    --text-muted: #6B6058;
+    --border: #E8E0D6;
+    --card-bg: #FFFFFF;
+    --age-track: #F0EBE4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: linear-gradient(135deg, #1E3A4F 0%, #2D5F7E 40%, #3D7A9E 100%);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.15);
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .hero-sub {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    opacity: 0.6;
+  }
+
+  /* ── Main container ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+
+  /* ── Age Band Legend ── */
+  .age-legend {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    margin: 0 0 2.5rem;
+  }
+  .age-legend h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .age-bar {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 38px;
+    margin-bottom: 0.5rem;
+  }
+  .age-bar .band {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    border-right: 2px solid rgba(255,255,255,0.3);
+  }
+  .age-bar .band:last-child { border-right: none; }
+  .band-0 { background: #A8C4D6; }
+  .band-1 { background: #87B1C8; }
+  .band-2 { background: #6A9DB8; }
+  .band-3 { background: #4F89A8; }
+  .band-4 { background: #3A7598; }
+  .band-5 { background: #2A6188; }
+  .band-6 { background: #1E4F78; }
+  .age-labels {
+    display: flex;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .age-labels span { flex: 1; text-align: center; }
+  .age-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.7rem;
+    font-style: italic;
+  }
+
+  /* ── Domain Sections ── */
+  .domain-section {
+    margin-bottom: 2.5rem;
+  }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .domain-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .domain-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .domain-header .domain-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+  }
+
+  /* ── Trajectory Lane ── */
+  .trajectory {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+  .trajectory::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 14px 14px 0 0;
+  }
+  .trajectory.receptive::before { background: linear-gradient(90deg, var(--receptive-light), var(--receptive), var(--receptive-glow)); }
+  .trajectory.expressive::before { background: linear-gradient(90deg, var(--expressive-light), var(--expressive), var(--expressive-glow)); }
+  .trajectory.vocabulary::before { background: linear-gradient(90deg, var(--vocabulary-light), var(--vocabulary), var(--vocabulary-glow)); }
+  .trajectory.literacy::before { background: linear-gradient(90deg, var(--literacy-light), var(--literacy), var(--literacy-glow)); }
+  .trajectory.fls::before { background: linear-gradient(90deg, var(--fls-light), var(--fls), var(--fls-glow)); }
+  .trajectory.reading::before { background: linear-gradient(90deg, var(--reading-light), var(--reading), var(--reading-glow)); }
+  .trajectory.writing::before { background: linear-gradient(90deg, var(--writing-light), var(--writing), var(--writing-glow)); }
+
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.6rem;
+  }
+  .level-card {
+    border-radius: 10px;
+    padding: 0.8rem 0.65rem;
+    min-height: 100px;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .level-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+  .level-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+  }
+  .level-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+    opacity: 0.8;
+  }
+  .level-age {
+    font-size: 0.62rem;
+    font-weight: 500;
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+  }
+  .level-desc {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--text);
+    opacity: 0.85;
+  }
+  .sub-band {
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+  }
+  .sub-band:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .sub-band-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.55;
+    margin-bottom: 0.2rem;
+  }
+  .level-milestone {
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    font-size: 0.67rem;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── Domain color schemes ── */
+  .receptive .level-card { background: var(--receptive-light); }
+  .receptive .level-num { color: var(--receptive); }
+  .expressive .level-card { background: var(--expressive-light); }
+  .expressive .level-num { color: var(--expressive); }
+  .vocabulary .level-card { background: var(--vocabulary-light); }
+  .vocabulary .level-num { color: var(--vocabulary); }
+  .literacy .level-card { background: var(--literacy-light); }
+  .literacy .level-num { color: var(--literacy); }
+  .fls .level-card { background: var(--fls-light); }
+  .fls .level-num { color: var(--fls); }
+  .reading .level-card { background: var(--reading-light); }
+  .reading .level-num { color: var(--reading); }
+  .writing .level-card { background: var(--writing-light); }
+  .writing .level-num { color: var(--writing); }
+
+  /* ── Key Thresholds ── */
+  .thresholds {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .threshold-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(0,0,0,0.04);
+    border-radius: 2rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .threshold-chip .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Cross-domain note ── */
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+  .footer p {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .level-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .intro {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .level-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .hero { padding: 2.5rem 1.2rem 2rem; }
+    .container { padding: 0 1rem; }
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; }
+    .hero { break-after: avoid; }
+    .domain-section { break-inside: avoid; }
+    .level-card:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">LEAD-K Language Milestones Assessment</div>
+  <h1>Developmental Trajectories<br>for DHH Children Ages 0–5</h1>
+  <p>A guide to six developmental domains — Receptive, Expressive, Vocabulary, Foundational Literacy Skills, Reading, and Writing — mapped across seven developmental levels.</p>
+  <p class="hero-sub">LMA Student Model v3.6 · DR Access Project · Napa County Office of Education</p>
+</div>
+
+<div class="container">
+
+
+  <!-- Age Band Legend -->
+  <div class="age-legend">
+    <h3>Universal Age Bands (Levels 0–6)</h3>
+    <div class="age-bar">
+      <div class="band band-0" style="flex:1.4;"><span style="font-size:0.62rem;">L0 Earlier</span></div><div class="band band-0b" style="flex:0.6; background:#97B8CC;">L0 Later</div>
+      <div class="band band-1">L1</div>
+      <div class="band band-2">L2</div>
+      <div class="band band-3">L3</div>
+      <div class="band band-4">L4</div>
+      <div class="band band-5">L5</div>
+      <div class="band band-6">L6</div>
+    </div>
+    <div class="age-labels">
+      <span style="flex:1.4;">0–3 mo</span><span style="flex:0.6;">4–6 mo</span>
+      <span>6–12 mo</span>
+      <span>12–24 mo</span>
+      <span>24–36 mo</span>
+      <span>36–48 mo</span>
+      <span>48–60 mo</span>
+      <span>60+ mo</span>
+    </div>
+    <p class="age-note">Level 0 splits into Earlier (0–3 mo) and Later (4–6 mo) to align with the under-1 form. All six domains share the same age bands, enabling direct cross-domain comparison. Thresholds reflect development with adequate language access from birth.</p>
+  </div>
+
+  <!-- ═══════ RECEPTIVE LANGUAGE ═══════ -->
+  <div class="domain-section">
+    <div class="domain-header">
+      <div class="domain-icon" style="background: var(--receptive-light); color: var(--receptive);">👁</div>
+      <div>
+        <h2 style="color: var(--receptive);">Receptive Language</h2>
+        <span class="domain-sub">Understanding what is communicated — through sign, speech, or both</span>
+      </div>
+    </div>
+    <div class="trajectory receptive">
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-num">R0</div>
+          <div class="level-label">Noticing</div>
+          <div class="level-age">0–6 mo</div>
+          <div class="sub-band">
+            <div class="sub-band-label">Earlier (0–3 mo)</div>
+            <div class="level-desc">Looks toward or touches face of communicating partner; recognizes familiar communicative partners; calms when communicated to</div>
+          </div>
+          <div class="sub-band">
+            <div class="sub-band-label">Later (4–6 mo)</div>
+            <div class="level-desc">Watches communicating partner's face and hands; notices environmental events; reacts to angry or soothing expressions</div>
+          </div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">R1</div>
+          <div class="level-label">Attending</div>
+          <div class="level-age">6–12 mo</div>
+          <div class="level-desc">Focuses on communicating partner's face, hands, or voice; follows gaze or gesture to objects; reacts to emotional tone or facial expression</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">R2</div>
+          <div class="level-label">Recognizing Words</div>
+          <div class="level-age">12–24 mo</div>
+          <div class="level-desc">Joint attention with back-and-forth gaze; understands new words in context; follows simple directions</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">R3</div>
+          <div class="level-label">Understanding Sentences</div>
+          <div class="level-age">24–36 mo</div>
+          <div class="level-desc">Understands many words across topics; fast-maps new words; understands simple questions</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">R4</div>
+          <div class="level-label">Following Narrative</div>
+          <div class="level-age">36–48 mo</div>
+          <div class="level-desc">Follows directions involving spatial and temporal language; understands language about things not physically present (decontextualized comprehension); understands multi-step instructions</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">R5</div>
+          <div class="level-label">Interpreting Meaning</div>
+          <div class="level-age">48–60 mo</div>
+          <div class="level-desc">Understands complex language including references to past and future events; follows extended explanations and multi-clause sentences; draws inferences from what is communicated</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">R6</div>
+          <div class="level-label">Questioning & Clarifying</div>
+          <div class="level-age">60+ mo</div>
+          <div class="level-desc">Understands figurative language and abstract concepts; processes verbs that differ in manner and adjectives that differ in intensity; asks and answers questions to seek help, get information, or clarify meaning</div>
+        </div>
+      </div>
+  </div>
+  </div>
+
+  <!-- ═══════ EXPRESSIVE LANGUAGE ═══════ -->
+  <div class="domain-section">
+    <div class="domain-header">
+      <div class="domain-icon" style="background: var(--expressive-light); color: var(--expressive);">💬</div>
+      <div>
+        <h2 style="color: var(--expressive);">Expressive Language</h2>
+        <span class="domain-sub">What the child says or signs — grammar, sentence structure, and conversation</span>
+      </div>
+    </div>
+    <div class="trajectory expressive">
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-num">E0</div>
+          <div class="level-label">Reflexive</div>
+          <div class="level-age">0–6 mo</div>
+          <div class="sub-band">
+            <div class="sub-band-label">Earlier (0–3 mo)</div>
+            <div class="level-desc">Cries to express needs; cooing or hand movements in response to others and alone; proto-conversational turn-taking</div>
+          </div>
+          <div class="sub-band">
+            <div class="sub-band-label">Later (4–6 mo)</div>
+            <div class="level-desc">Babbles vocally or with hands; directs babbling to a communicative partner; back-and-forth exchanges with squeals, giggles, or animated hand movements</div>
+          </div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">E1</div>
+          <div class="level-label">Gestural</div>
+          <div class="level-age">6–12 mo</div>
+          <div class="level-desc">Experiments with sounds and/or hand shapes; babbles vocally or manually; uses gestures intentionally to communicate</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">E2</div>
+          <div class="level-label">First Words</div>
+          <div class="level-age">12–24 mo</div>
+          <div class="level-desc">Several words/signs for people, objects, actions; gestures + words together; early two-sign sentences</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">E3</div>
+          <div class="level-label">Combining</div>
+          <div class="level-age">24–36 mo</div>
+          <div class="level-desc">2–3 word/sign sentences; beginning grammar with inaccuracies; back-and-forth on same topic</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">E4</div>
+          <div class="level-label">Building Sentences</div>
+          <div class="level-age">36–48 mo</div>
+          <div class="level-desc">Simple sentences with S-V-O structure; basic conversations; questions and answers</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">E5</div>
+          <div class="level-label">Complex Language</div>
+          <div class="level-age">48–60 mo</div>
+          <div class="level-desc">Complex sentences; extended narrative; sustained conversation with ≥3 turns</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">E6</div>
+          <div class="level-label">Sustained Discourse</div>
+          <div class="level-age">60+ mo</div>
+          <div class="level-desc">Produces and expands complete sentences; follows agreed-upon discussion rules and continues conversations through multiple exchanges; describes familiar people, places, and events with detail</div>
+        </div>
+      </div>
+  </div>
+  </div>
+
+  <!-- ═══════ VOCABULARY ═══════ -->
+  <div class="domain-section">
+    <div class="domain-header">
+      <div class="domain-icon" style="background: var(--vocabulary-light); color: var(--vocabulary);">📖</div>
+      <div>
+        <h2 style="color: var(--vocabulary);">Vocabulary</h2>
+        <span class="domain-sub">Size and quality of the child's word/sign repertoire</span>
+      </div>
+    </div>
+    <div class="trajectory vocabulary">
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-num">V0</div>
+          <div class="level-label">Pre-communicative</div>
+          <div class="level-age">0–6 mo</div>
+          <div class="sub-band">
+            <div class="sub-band-label">Earlier (0–3 mo)</div>
+            <div class="level-desc">Reflexive cries and cooing; no communicative gestures or conventional words or signs</div>
+          </div>
+          <div class="sub-band">
+            <div class="sub-band-label">Later (4–6 mo)</div>
+            <div class="level-desc">Sound play and hand movement exploration; no conventional words/signs yet</div>
+          </div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">V1</div>
+          <div class="level-label">Emerging Gestures</div>
+          <div class="level-age">6–12 mo</div>
+          <div class="level-desc">Gestures and vocalizations without conventional words; proto-words emerging</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">V2</div>
+          <div class="level-label">First Words</div>
+          <div class="level-age">12–24 mo</div>
+          <div class="level-desc">Words/signs for known people, objects, actions; vocabulary growing rapidly toward 50</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">V3</div>
+          <div class="level-label">Growing Lexicon</div>
+          <div class="level-age">24–36 mo</div>
+          <div class="level-desc">Rapid vocabulary growth; new words learned after 1–2 exposures; combinatorial language begins</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">V4</div>
+          <div class="level-label">Expanding Lexicon</div>
+          <div class="level-age">36–48 mo</div>
+          <div class="level-desc">Categorical and relational vocabulary; uses words for objects, actions, attributes</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">V5</div>
+          <div class="level-label">Broad Lexicon</div>
+          <div class="level-age">48–60 mo</div>
+          <div class="level-desc">Diverse vocabulary including time words, feelings, spatial concepts; begins defining words</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">V6</div>
+          <div class="level-label">Abstract Vocabulary</div>
+          <div class="level-age">60+ mo</div>
+          <div class="level-desc">Sorts words and objects into categories to understand concepts they represent; distinguishes shades of meaning among verbs and adjectives by acting out or explaining differences; uses vocabulary acquired through conversations, reading, and being read to</div>
+        </div>
+      </div>
+
+      <div class="thresholds">
+        <div class="threshold-chip"><span class="dot" style="background: var(--vocabulary);"></span> 50 signs = combinatorial onset</div>
+        <div class="threshold-chip"><span class="dot" style="background: var(--vocabulary);"></span> 300 signs = categorical vocabulary</div>
+        <div class="threshold-chip"><span class="dot" style="background: var(--vocabulary);"></span> 1,500 signs = broad vocabulary</div>
+      </div>
+  </div>
+  </div>
+
+  <!-- ═══════ FOUNDATIONAL LITERACY SKILLS ═══════ -->
+  <div class="domain-section">
+    <div class="domain-header">
+      <div class="domain-icon" style="background: var(--fls-light); color: var(--fls);">🔤</div>
+      <div>
+        <h2 style="color: var(--fls);">Foundational Literacy Skills</h2>
+        <span class="domain-sub">Print awareness, letter knowledge, phonological/handshape awareness, and decoding</span>
+      </div>
+    </div>
+    <div class="trajectory fls">
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-num">FLS0</div>
+          <div class="level-label">N/A</div>
+          <div class="level-age">0–6 mo</div>
+          <div class="level-desc">No literacy-related constructs at this age. Foundational literacy skills begin at Level 1.</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">FLS1</div>
+          <div class="level-label">Exploring Books</div>
+          <div class="level-age">6–12 mo</div>
+          <div class="level-desc">Explores books as objects; holds, touches pages; watches caregiver read or sign a story</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">FLS2</div>
+          <div class="level-label">Print Awareness</div>
+          <div class="level-age">12–24 mo</div>
+          <div class="level-desc">Interacts with books; points at pictures; participates in rhyming or wordplay; emerging awareness of fingerspelling or letter sounds</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">FLS3</div>
+          <div class="level-label">Print Recognition</div>
+          <div class="level-age">24–36 mo</div>
+          <div class="level-desc">Recognizes environmental print; matches some letters to printed form; first letter of name</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">FLS4</div>
+          <div class="level-label">Letter Knowledge</div>
+          <div class="level-age">36–48 mo</div>
+          <div class="level-desc">Matches many letter names to printed form; begins connecting letters to sounds or handshapes; matches words with same initial sound or sign feature</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">FLS5</div>
+          <div class="level-label">Alphabetic Principle</div>
+          <div class="level-age">48–60 mo</div>
+          <div class="level-desc">Names many letters; connects letters to sounds <em>or</em> corresponding handshapes; understands print directionality; fingerspelling–print bridge</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">FLS6</div>
+          <div class="level-label">Phonics & Decoding</div>
+          <div class="level-age">60+ mo</div>
+          <div class="level-desc">Recognizes and names all upper- and lowercase letters; demonstrates one-to-one letter-sound and/or letter-handshape correspondences; beginning to decode simple words using phonics or fingerspelling–print connections</div>
+        </div>
+      </div>
+  </div>
+  </div>
+
+  <!-- ═══════ READING ═══════ -->
+  <div class="domain-section">
+    <div class="domain-header">
+      <div class="domain-icon" style="background: var(--reading-light); color: var(--reading);">📚</div>
+      <div>
+        <h2 style="color: var(--reading);">Reading</h2>
+        <span class="domain-sub">Engagement with books, story comprehension, and emerging text analysis</span>
+      </div>
+    </div>
+    <div class="trajectory reading">
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-num">RD0</div>
+          <div class="level-label">N/A</div>
+          <div class="level-age">0–6 mo</div>
+          <div class="level-desc">No reading-related constructs at this age. Reading engagement begins at Level 1.</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">RD1</div>
+          <div class="level-label">Exploring Stories</div>
+          <div class="level-age">6–12 mo</div>
+          <div class="level-desc">Watches or listens to caregiver reading or signing a story; explores pictures and pages; lifts flaps</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">RD2</div>
+          <div class="level-label">Connecting to Stories</div>
+          <div class="level-age">12–24 mo</div>
+          <div class="level-desc">Connects words/events in stories to real life; participates by commenting or pointing during reading</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">RD3</div>
+          <div class="level-label">Basic Comprehension</div>
+          <div class="level-age">24–36 mo</div>
+          <div class="level-desc">Connects story events to personal experience; identifies familiar characters; basic main idea understanding</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">RD4</div>
+          <div class="level-label">Retelling</div>
+          <div class="level-age">36–48 mo</div>
+          <div class="level-desc">Retells basic story elements with prompts; identifies main characters; answers "who" and "what" questions</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">RD5</div>
+          <div class="level-label">Inferring</div>
+          <div class="level-age">48–60 mo</div>
+          <div class="level-desc">Makes predictions; identifies story sequence; infers character feelings with support; connects across stories</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">RD6</div>
+          <div class="level-label">Analyzing Stories</div>
+          <div class="level-age">60+ mo</div>
+          <div class="level-desc">With prompting and support, asks and answers questions about key details in a text; retells familiar stories including key details; identifies characters, settings, and major events in a story</div>
+        </div>
+      </div>
+  </div>
+  </div>
+
+  <!-- ═══════ WRITING ═══════ -->
+  <div class="domain-section">
+    <div class="domain-header">
+      <div class="domain-icon" style="background: var(--writing-light); color: var(--writing);">✏️</div>
+      <div>
+        <h2 style="color: var(--writing);">Writing</h2>
+        <span class="domain-sub">From motor exploration through name writing to phonetic spelling and composition</span>
+      </div>
+    </div>
+    <div class="trajectory writing">
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-num">WR0</div>
+          <div class="level-label">N/A</div>
+          <div class="level-age">0–6 mo</div>
+          <div class="level-desc">No writing-related constructs at this age</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">WR1</div>
+          <div class="level-label">N/A</div>
+          <div class="level-age">6–12 mo</div>
+          <div class="level-desc">No writing-related constructs at this age</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">WR2</div>
+          <div class="level-label">Scribbling</div>
+          <div class="level-age">12–24 mo</div>
+          <div class="level-desc">Scribbles; explores writing tools; marks are not yet representational</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">WR3</div>
+          <div class="level-label">Symbolic Marks</div>
+          <div class="level-age">24–36 mo</div>
+          <div class="level-desc">Writing-like marks distinct from drawing; scribbles that "represent" words; engages in dictation when adult offers</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">WR4</div>
+          <div class="level-label">Writing Letters</div>
+          <div class="level-age">36–48 mo</div>
+          <div class="level-desc">Writes recognizable letters; writes own name; uses letters or letter-like forms to represent language</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">WR5</div>
+          <div class="level-label">Invented Spelling</div>
+          <div class="level-age">48–60 mo</div>
+          <div class="level-desc">Uses letter-sound and/or fingerspelling knowledge to spell simple words; writes short messages with invented spelling</div>
+        </div>
+        <div class="level-card">
+          <div class="level-num">WR6</div>
+          <div class="level-label">Composing</div>
+          <div class="level-age">60+ mo</div>
+          <div class="level-desc">Uses a combination of drawing, dictating, and writing to narrate events, state opinions, and share information about a topic; spells simple words using knowledge of letter-sound and/or letter-handshape correspondences</div>
+        </div>
+      </div>
+  </div>
+  </div>
+</div>
+
+</body>
+</html>
